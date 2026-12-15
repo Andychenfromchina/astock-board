@@ -1,326 +1,71 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>票池看板·真实账户版 0623午间</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#0e131c;color:#e9eef7;font-size:15px;line-height:1.5;padding-bottom:80px}
-.wrap{max-width:720px;margin:0 auto;padding:0 13px}
-header{padding:20px 14px 13px;text-align:center;background:#0b0f17;border-bottom:1px solid #2a323f}
-.kicker{font-size:11px;letter-spacing:2px;color:#f2b347;font-weight:700}
-h1{font-size:21px;font-weight:800;margin-top:5px;color:#dce8ff}
-.upd{display:inline-block;margin-top:7px;font-size:11.5px;color:#f2b347;background:#1f1a0b;border:1px solid #3a2f12;border-radius:6px;padding:3px 10px;font-weight:700}
-.date{font-size:12px;color:#8893a5;margin-top:6px}
-.status{display:inline-block;margin-top:11px;padding:6px 13px;border-radius:8px;font-size:12.5px;font-weight:700;background:#2a1a12;color:#ff7a45;border:1px solid #5a3320}
-.acct{margin:14px 0 4px;background:#10182a;border:1px solid #243250;border-radius:11px;padding:13px 14px}
-.acct .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
-.acct .top .t{font-size:13px;font-weight:800;color:#9cc2ff} .acct .top .pos{font-size:11px;color:#8893a5}
-.grid{display:flex;gap:8px;flex-wrap:wrap}
-.cell{flex:1;min-width:88px;background:#0c1322;border-radius:8px;padding:8px 10px}
-.cell .k{font-size:10px;color:#8893a5} .cell .v{font-size:16px;font-weight:800;margin-top:2px}
-.dn{color:#1fbf75} .up{color:#ff5a5f} .nt{color:#e9eef7}
-.hold{background:#171d28;border:1px solid #2a323f;border-radius:11px;margin-bottom:10px;padding:11px 13px;border-left:3px solid #4f9cf9}
-.hl1{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.nm{font-size:15.5px;font-weight:800} .cd{font-size:11px;color:#5c6675;font-weight:600} .th{font-size:11.5px;color:#8893a5}
-.hbdg{margin-left:auto;font-size:10px;font-weight:700;padding:2px 8px;border-radius:5px;background:#0e2740;color:#4f9cf9}
-.hbdg.warn{background:#332708;color:#f2b347} .hbdg.act{background:#3a1a1c;color:#ff5a5f} .hbdg.win{background:#13301f;color:#1fbf75}
-.hgrid{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
-.hc{flex:1;min-width:70px;background:#0e141f;border-radius:7px;padding:6px 9px}
-.hc .k{font-size:9.5px;color:#8893a5} .hc .v{font-size:13.5px;font-weight:700;margin-top:1px}
-.hnote{font-size:11.5px;margin-top:8px;padding:7px 10px;border-radius:7px;background:#1a1013;border-left:3px solid #ff5a5f;color:#ffc9cc;line-height:1.5}
-.hnote b{color:#fff}
-.lvs{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
-.lvs span{font-size:11px;font-weight:700;padding:4px 9px;border-radius:6px}
-.snap{margin:6px 0 4px;background:#171d28;border:1px solid #2a323f;border-left:3px solid #f2b347;border-radius:10px;padding:11px 13px}
-.snap .h{font-size:12.5px;font-weight:700;margin-bottom:6px}
-.snap .l{font-size:12.5px;color:#8893a5;margin-top:4px} .snap .l b{color:#e9eef7} .snap .l .w{color:#ff7a45} .snap .l .u{color:#ff5a5f} .snap .l .g{color:#1fbf75}
-.tag{font-size:10px;font-weight:700;padding:2px 8px;border-radius:5px}
-.tag.red{background:#3a1a1c;color:#ff5a5f} .tag.gold{background:#332708;color:#f2b347} .tag.blue{background:#0e2740;color:#4f9cf9} .tag.gray{background:#23272f;color:#8893a5} .tag.grn{background:#13301f;color:#1fbf75}
-.tier-h{display:flex;align-items:center;gap:9px;margin:20px 0 9px}
-.tier-h .bar{width:5px;height:18px;border-radius:3px} .tier-h .nm{font-size:15.5px;font-weight:800} .tier-h .tag{margin-left:auto}
-.t-up .bar{background:#ff5a5f} .t-gold .bar{background:#f2b347} .t-blue .bar{background:#4f9cf9} .t-faint .bar{background:#5c6675}
-.tnote{font-size:11.5px;color:#5c6675;margin:-3px 2px 9px}
-.stk{background:#171d28;border:1px solid #2a323f;border-radius:11px;margin-bottom:10px;padding:11px 13px}
-.stk.bl-up{border-left:3px solid #ff5a5f} .stk.bl-gold{border-left:3px solid #f2b347} .stk.bl-blue{border-left:3px solid #4f9cf9} .stk.bl-faint{border-left:3px solid #5c6675}
-.l1{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.px{font-size:12px;font-weight:700;color:#ff5a5f}
-.bdg{margin-left:auto;font-size:10px;font-weight:700;padding:2px 8px;border-radius:5px}
-.bdg.pass{background:#13301f;color:#1fbf75} .bdg.passw{background:#332708;color:#f2b347} .bdg.fail{background:#3a1a1c;color:#ff5a5f} .bdg.hot{background:#3a1a1c;color:#ff5a5f} .bdg.own{background:#0e2740;color:#4f9cf9}
-.l2{font-size:12.5px;color:#8893a5;margin-top:5px} .l2 b{color:#e9eef7} .l2 .w{color:#ff7a45}
-.spark{display:flex;gap:4px;margin:9px 0 2px}
-.col{flex:1;display:flex;flex-direction:column;align-items:center}
-.v{font-size:8.5px;font-weight:700;height:12px;line-height:12px}
-.v.up{color:#ff5a5f} .v.dn{color:#1fbf75} .v.na{color:#5c6675}
-.plot{width:100%;height:46px;display:flex;flex-direction:column;border-bottom:1px solid #20262f}
-.uh{height:23px;display:flex;align-items:flex-end;justify-content:center}
-.dh{height:23px;display:flex;align-items:flex-start;justify-content:center;border-top:1px dashed #283040}
-.uh i,.dh i{display:block;width:62%;border-radius:2px 2px 0 0;background:#ff5a5f}
-.dh i{border-radius:0 0 2px 2px;background:#1fbf75}
-.d{font-size:9px;color:#8893a5;margin-top:3px}
-.redline{margin-top:20px;background:#1a1013;border:1px solid #3a1c22;border-radius:11px;padding:14px 15px}
-.redline h3{font-size:14px;color:#ff5a5f;margin-bottom:8px}
-.redline li{list-style:none;font-size:13px;color:#ffc9cc;padding:6px 0 6px 20px;position:relative;border-top:1px solid #2e171b}
-.redline li:first-child{border-top:none} .redline li:before{content:"⛔";position:absolute;left:0;top:6px;font-size:11px} .redline li b{color:#fff}
-footer{margin-top:20px;font-size:11px;color:#5c6675;text-align:center;line-height:1.7;border-top:1px solid #2a323f;padding-top:13px}
-</style>
-</head>
-<body>
-<header>
-<div class="kicker">POOL DASHBOARD · 真实账户版</div>
-<h1>持仓 + 一二三四档看板</h1>
-<div class="upd">⏱ 最近更新：2026-06-23 12:48（午间盘中）</div>
-<div class="date">走势窗口 6/12–6/23（红涨绿跌）· 行情6/23午间 · 持仓成本据账户、现价6/23午间</div>
-<div class="status">⚠️ V反次日回吐·高位分歧加剧(炸板率35%) · 有色铜金主线大跌</div>
-</header>
-<div class="wrap">
-
-<div class="acct">
-<div class="top"><span class="t">💼 我的账户 · 国泰海通(**0281)</span><span class="pos">仓位 ~48% · 现金充足(6/23午间估)</span></div>
-<div class="grid">
-<div class="cell"><div class="k">总资产(估)</div><div class="v nt">~97,450</div></div>
-<div class="cell"><div class="k">总市值(估)</div><div class="v nt">~46,942</div></div>
-<div class="cell"><div class="k">可用现金</div><div class="v nt">50,508</div></div>
-<div class="cell"><div class="k">总盈亏(估)</div><div class="v up">~+2,254</div></div>
-<div class="cell"><div class="k">当日(估)</div><div class="v up">~+460 +0.5%</div></div>
-</div>
-</div>
-
-<div class="tier-h t-blue" style="margin-top:14px"><span class="bar"></span><span class="nm">实际持仓 · 3只</span><span class="tag blue">真实账户·非观察</span></div>
-
-<div class="hold">
-<div class="hl1"><span class="nm">剑桥科技</span><span class="cd">603083</span><span class="th">光模块/CPO</span><span class="hbdg win">🔥逆势新高·浮盈+13.8%</span></div>
-<div class="hgrid">
-<div class="hc"><div class="k">持仓/可用</div><div class="v nt">100 / 100<span style="font-size:9px;color:#1fbf75">(可卖)</span></div></div>
-<div class="hc"><div class="k">成本</div><div class="v nt">215.134</div></div>
-<div class="hc"><div class="k">现价(午间)</div><div class="v up">244.79</div></div>
-<div class="hc"><div class="k">盈亏(估)</div><div class="v up">+2965 / +13.8%</div></div>
-<div class="hc"><div class="k">个股仓位</div><div class="v nt">~25%</div></div>
-</div>
-<div class="lvs">
-<span style="background:#3a1a1c;color:#ff8a8d">🛑 止损上移至成本215(保盈)</span>
-<span style="background:#3a1a1c;color:#ff5a5f">✂️ 冲高乏力/破前低(约233)减半</span>
-</div>
-<div class="hnote">6/23大盘回吐中逆势+3.73%创新高、最强 → <b>继续持有，但已大涨高位，用移动止损保盈</b>：止损上移成本215(不亏)；若尾盘冲高乏力或跌破前一日低(~233)，减半锁利、降集中度。绝不加仓，减持隐患仍在。</div>
-</div>
-
-<div class="hold">
-<div class="hl1"><span class="nm">盛屯矿业</span><span class="cd">600711</span><span class="th">铜钴/工业金属</span><span class="hbdg act">⚠️破止损·T+1锁定</span></div>
-<div class="hgrid">
-<div class="hc"><div class="k">持仓/可用</div><div class="v nt">500 / 0<span style="font-size:9px;color:#ff7a45">(锁)</span></div></div>
-<div class="hc"><div class="k">成本</div><div class="v nt">13.250</div></div>
-<div class="hc"><div class="k">现价(午间)</div><div class="v dn">12.43</div></div>
-<div class="hc"><div class="k">盈亏(估)</div><div class="v dn">-410 / -6.2%</div></div>
-<div class="hc"><div class="k">个股仓位</div><div class="v nt">6.9%</div></div>
-</div>
-<div class="lvs">
-<span style="background:#3a1a1c;color:#ff5a5f">🛑 已跌破12.5止损线</span>
-<span style="background:#332708;color:#f2b347">⏳ 今日T+1锁定·明日6/24处置</span>
-</div>
-<div class="hnote">⚠️ 6/23随铜线大跌-7.45%、<b>已跌破12.5止损</b>，但昨日买入今日可用0卖不了。<b>处置：明日6/24开盘若仍站不回12.5上方→按纪律止损卖出</b>(小仓6.9%、亏约-400可控，正是小仓试错的意义)；若放量收复12.5可再观察。不补仓摊低。</div>
-</div>
-
-<div class="hold">
-<div class="hl1"><span class="nm">长江电力</span><span class="cd">600900</span><span class="th">水电/高股息·防御压舱</span><span class="hbdg">老仓·企稳</span></div>
-<div class="hgrid">
-<div class="hc"><div class="k">持仓/可用</div><div class="v nt">600 / 600</div></div>
-<div class="hc"><div class="k">成本</div><div class="v nt">27.582</div></div>
-<div class="hc"><div class="k">现价(午间)</div><div class="v dn">27.08</div></div>
-<div class="hc"><div class="k">盈亏(估)</div><div class="v dn">-301 / -1.82%</div></div>
-<div class="hc"><div class="k">个股仓位</div><div class="v nt">~17%</div></div>
-</div>
-<div class="lvs">
-<span style="background:#3a1a1c;color:#ff8a8d">🛑 止损底线 26.0</span>
-<span style="background:#0e2740;color:#7fb4f0">📈 收复27.45(MA20)回防御常态</span>
-</div>
-<div class="hnote" style="background:#101a14;border-left-color:#1fbf75;color:#a9e0c0">6/23 +0.52%(27.08)逆势小涨、浮亏收窄 → <b style="color:#fff">普跌日防御属性显现，压舱拿住，守26.0</b>。</div>
-</div>
-
-<div class="snap">
-<div class="h">📊 行情 · 6/23（周二）午间盘中 <span class="tag gold">V反次日回吐·分歧加剧</span></div>
-<div class="l">上证 <b>4147.55 -0.37%</b>　深成 <b class="g">16072.11 -1.83%</b>　创业板 <b class="g">4260.49 -2.27%</b>　科创50 <b>1940.65 -0.42%</b><span style="color:#5c6675">（创业板领跌）</span></div>
-<div class="l">昨V反后今高位回吐消化；涨停85、<b class="w">炸板率35.1%(过30%线)</b>、跌停0、昨涨停今<b class="u">+2.32%</b>(降温但仍暖)→<b>分歧加剧的高位震荡</b></div>
-<div class="l" style="color:#5c6675">⚠️<b style="color:#ff7a45">有色/铜金主线获利回吐大跌</b>：招金-9.64/盛屯-7.45/紫金-7.03/金诚信-6.44；PCB补跌(胜宏-6.08/深南-5.94)，半导体设备抗跌(中微+1.14)</div>
-</div>
-
-<div class="tier-h t-up"><span class="bar"></span><span class="nm">一档 · 进攻核心（观察，未持有）</span><span class="tag red">业绩巨潮已核·真增长</span></div>
-<div class="tnote">⚡6/23 PCB补跌(胜宏/深南-6%)、设备抗跌(中微/瑞芯微/鼎龙红)——高位分化回调中，正是等"缩量企稳"买点的窗口，仍空仓不接刀</div>
-
-<div class="stk bl-up"><div class="l1"><span class="nm">胜宏科技</span><span class="cd">300476</span><span class="th">PCB/AI算力板</span><span class="px" style="color:#1fbf75">343.20</span><span class="bdg fail">放量补跌</span></div>
-<div class="spark">
-<div class="col"><div class="v up">+0.53</div><div class="plot"><div class="uh"><i style="height:1px"></i></div><div class="dh"></div></div><div class="d">6/12</div></div>
-<div class="col"><div class="v up">+5.28</div><div class="plot"><div class="uh"><i style="height:12px"></i></div><div class="dh"></div></div><div class="d">6/15</div></div>
-<div class="col"><div class="v up">+3.19</div><div class="plot"><div class="uh"><i style="height:7px"></i></div><div class="dh"></div></div><div class="d">6/16</div></div>
-<div class="col"><div class="v up">+1.75</div><div class="plot"><div class="uh"><i style="height:4px"></i></div><div class="dh"></div></div><div class="d">6/17</div></div>
-<div class="col"><div class="v up">+2.02</div><div class="plot"><div class="uh"><i style="height:5px"></i></div><div class="dh"></div></div><div class="d">6/18</div></div>
-<div class="col"><div class="v dn">-0.98</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:2px"></i></div></div><div class="d">6/22</div></div>
-<div class="col"><div class="v dn">-6.08</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:14px"></i></div></div><div class="d">6/23</div></div>
-</div>
-<div class="l2">6/23放量补跌-6.08% → 高位回调启动，<b>等缩量企稳，不接刀</b></div></div>
-
-<div class="stk bl-up"><div class="l1"><span class="nm">深南电路</span><span class="cd">002916</span><span class="th">PCB/封装基板</span><span class="px" style="color:#1fbf75">430.17</span><span class="bdg fail">高位回落</span></div>
-<div class="spark">
-<div class="col"><div class="v up">+0.89</div><div class="plot"><div class="uh"><i style="height:2px"></i></div><div class="dh"></div></div><div class="d">6/12</div></div>
-<div class="col"><div class="v up">+5.35</div><div class="plot"><div class="uh"><i style="height:12px"></i></div><div class="dh"></div></div><div class="d">6/15</div></div>
-<div class="col"><div class="v up">+1.02</div><div class="plot"><div class="uh"><i style="height:2px"></i></div><div class="dh"></div></div><div class="d">6/16</div></div>
-<div class="col"><div class="v up">+10.00</div><div class="plot"><div class="uh"><i style="height:23px"></i></div><div class="dh"></div></div><div class="d">6/17</div></div>
-<div class="col"><div class="v up">+2.15</div><div class="plot"><div class="uh"><i style="height:5px"></i></div><div class="dh"></div></div><div class="d">6/18</div></div>
-<div class="col"><div class="v up">+0.78</div><div class="plot"><div class="uh"><i style="height:2px"></i></div><div class="dh"></div></div><div class="d">6/22</div></div>
-<div class="col"><div class="v dn">-5.94</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:14px"></i></div></div><div class="d">6/23</div></div>
-</div>
-<div class="l2">连续新高后6/23回落-5.94% → 最强者补跌，<b>等深回踩缩量企稳</b></div></div>
-
-<div class="stk bl-up"><div class="l1"><span class="nm">中微公司</span><span class="cd">688012</span><span class="th">半导体刻蚀设备</span><span class="px">377.00</span><span class="bdg hot">逆势抗跌·最强</span></div>
-<div class="spark">
-<div class="col"><div class="v up">+0.26</div><div class="plot"><div class="uh"><i style="height:1px"></i></div><div class="dh"></div></div><div class="d">6/12</div></div>
-<div class="col"><div class="v up">+5.28</div><div class="plot"><div class="uh"><i style="height:12px"></i></div><div class="dh"></div></div><div class="d">6/15</div></div>
-<div class="col"><div class="v dn">-0.31</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:1px"></i></div></div><div class="d">6/16</div></div>
-<div class="col"><div class="v up">+10.03</div><div class="plot"><div class="uh"><i style="height:23px"></i></div><div class="dh"></div></div><div class="d">6/17</div></div>
-<div class="col"><div class="v up">+2.56</div><div class="plot"><div class="uh"><i style="height:6px"></i></div><div class="dh"></div></div><div class="d">6/18</div></div>
-<div class="col"><div class="v up">+3.54</div><div class="plot"><div class="uh"><i style="height:8px"></i></div><div class="dh"></div></div><div class="d">6/22</div></div>
-<div class="col"><div class="v up">+1.14</div><div class="plot"><div class="uh"><i style="height:3px"></i></div><div class="dh"></div></div><div class="d">6/23</div></div>
-</div>
-<div class="l2">6/23普跌日逆势+1.14% → 半导体设备强弱锚最强，<b>但高位不追</b></div></div>
-
-<div class="stk bl-up"><div class="l1"><span class="nm">瑞芯微</span><span class="cd">603893</span><span class="th">SoC/AIoT芯片</span><span class="px">181.61</span><span class="bdg passw">抗跌</span></div>
-<div class="spark">
-<div class="col"><div class="v up">+0.27</div><div class="plot"><div class="uh"><i style="height:1px"></i></div><div class="dh"></div></div><div class="d">6/12</div></div>
-<div class="col"><div class="v up">+6.39</div><div class="plot"><div class="uh"><i style="height:15px"></i></div><div class="dh"></div></div><div class="d">6/15</div></div>
-<div class="col"><div class="v up">+0.76</div><div class="plot"><div class="uh"><i style="height:2px"></i></div><div class="dh"></div></div><div class="d">6/16</div></div>
-<div class="col"><div class="v up">+2.27</div><div class="plot"><div class="uh"><i style="height:5px"></i></div><div class="dh"></div></div><div class="d">6/17</div></div>
-<div class="col"><div class="v up">+2.68</div><div class="plot"><div class="uh"><i style="height:6px"></i></div><div class="dh"></div></div><div class="d">6/18</div></div>
-<div class="col"><div class="v dn">-0.42</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:1px"></i></div></div><div class="d">6/22</div></div>
-<div class="col"><div class="v up">+0.94</div><div class="plot"><div class="uh"><i style="height:2px"></i></div><div class="dh"></div></div><div class="d">6/23</div></div>
-</div>
-<div class="l2">6/23小涨抗跌 → 一档跟随设备端，<b>非首选</b></div></div>
-
-<div class="tier-h t-gold"><span class="bar"></span><span class="nm">二档 · 进攻候选</span><span class="tag gold">预核过闸·待原件终核</span></div>
-
-<div class="stk bl-gold"><div class="l1"><span class="nm">鼎龙股份</span><span class="cd">300054</span><span class="th">半导体材料/CMP龙头</span><span class="px">91.94</span><span class="bdg pass">高位抗跌</span></div>
-<div class="spark">
-<div class="col"><div class="v up">+4.66</div><div class="plot"><div class="uh"><i style="height:11px"></i></div><div class="dh"></div></div><div class="d">6/12</div></div>
-<div class="col"><div class="v up">+8.34</div><div class="plot"><div class="uh"><i style="height:19px"></i></div><div class="dh"></div></div><div class="d">6/15</div></div>
-<div class="col"><div class="v dn">-1.25</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:3px"></i></div></div><div class="d">6/16</div></div>
-<div class="col"><div class="v up">+7.97</div><div class="plot"><div class="uh"><i style="height:18px"></i></div><div class="dh"></div></div><div class="d">6/17</div></div>
-<div class="col"><div class="v up">+1.15</div><div class="plot"><div class="uh"><i style="height:3px"></i></div><div class="dh"></div></div><div class="d">6/18</div></div>
-<div class="col"><div class="v dn">-0.85</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:2px"></i></div></div><div class="d">6/22</div></div>
-<div class="col"><div class="v up">+0.59</div><div class="plot"><div class="uh"><i style="height:1px"></i></div><div class="dh"></div></div><div class="d">6/23</div></div>
-</div>
-<div class="l2">Q1归母2.51亿/扣非+75%/创新高。6/23高位抗跌 → <b>终核最高优先，等回调到位</b></div></div>
-
-<div class="stk bl-gold"><div class="l1"><span class="nm">剑桥科技</span><span class="cd">603083</span><span class="th">光模块/CPO</span><span class="px">244.79</span><span class="bdg own">⚠️已持有·见持仓区</span></div>
-<div class="spark">
-<div class="col"><div class="v up">+6.96</div><div class="plot"><div class="uh"><i style="height:16px"></i></div><div class="dh"></div></div><div class="d">6/12</div></div>
-<div class="col"><div class="v up">+10.00</div><div class="plot"><div class="uh"><i style="height:23px"></i></div><div class="dh"></div></div><div class="d">6/15</div></div>
-<div class="col"><div class="v dn">-1.60</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:4px"></i></div></div><div class="d">6/16</div></div>
-<div class="col"><div class="v up">+2.64</div><div class="plot"><div class="uh"><i style="height:6px"></i></div><div class="dh"></div></div><div class="d">6/17</div></div>
-<div class="col"><div class="v up">+5.53</div><div class="plot"><div class="uh"><i style="height:13px"></i></div><div class="dh"></div></div><div class="d">6/18</div></div>
-<div class="col"><div class="v up">+10.00</div><div class="plot"><div class="uh"><i style="height:23px"></i></div><div class="dh"></div></div><div class="d">6/22</div></div>
-<div class="col"><div class="v up">+3.73</div><div class="plot"><div class="uh"><i style="height:9px"></i></div><div class="dh"></div></div><div class="d">6/23</div></div>
-</div>
-<div class="l2">6/23逆势+3.73%再创新高 → <b>持仓浮盈+13.8%</b>(详见持仓卡)，移动止损保盈、冲高乏力减半，不加仓</div></div>
-
-<div class="tier-h t-blue"><span class="bar"></span><span class="nm">三档 · 防御压舱 + 再入观察</span><span class="tag blue">持仓压舱·已清仓回看</span></div>
-<div class="tnote">①压舱：长江电力(见持仓卡，6/23逆势+0.52%守26)。②再入观察：<b style="color:#2bb3c0">6/23铜金大跌,紫金深跌回调中——不接刀,等止跌缩量企稳</b>。</div>
-
-<div class="stk" style="border-left:3px solid #2bb3c0"><div class="l1"><span class="nm">紫金矿业</span><span class="cd">601899</span><span class="th">有色/铜金主线</span><span class="px" style="color:#1fbf75">28.30</span><span class="bdg fail">主线大跌·回调深化</span></div>
-<div class="spark">
-<div class="col"><div class="v up">+6.44</div><div class="plot"><div class="uh"><i style="height:15px"></i></div><div class="dh"></div></div><div class="d">6/12</div></div>
-<div class="col"><div class="v up">+7.63</div><div class="plot"><div class="uh"><i style="height:18px"></i></div><div class="dh"></div></div><div class="d">6/15</div></div>
-<div class="col"><div class="v dn">-3.26</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:7px"></i></div></div><div class="d">6/16</div></div>
-<div class="col"><div class="v up">+0.46</div><div class="plot"><div class="uh"><i style="height:1px"></i></div><div class="dh"></div></div><div class="d">6/17</div></div>
-<div class="col"><div class="v dn">-2.43</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:6px"></i></div></div><div class="d">6/18</div></div>
-<div class="col"><div class="v up">+2.53</div><div class="plot"><div class="uh"><i style="height:6px"></i></div><div class="dh"></div></div><div class="d">6/22</div></div>
-<div class="col"><div class="v dn">-7.03</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:16px"></i></div></div><div class="d">6/23</div></div>
-</div>
-<div class="l2">归母200.8亿/+97.5%·铜金真业务。6/23随主线-7.03%深跌、前日企稳被破 → <b>回调深化,不接刀</b>，等止跌缩量再企稳确认。</div></div>
-
-<div class="stk" style="border-left:3px solid #2bb3c0"><div class="l1"><span class="nm">通富微电</span><span class="cd">002156</span><span class="th">半导体先进封装</span><span class="px" style="color:#1fbf75">69.99</span><span class="bdg passw">再入·等回调</span></div>
-<div class="spark">
-<div class="col"><div class="v dn">-4.78</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:11px"></i></div></div><div class="d">6/12</div></div>
-<div class="col"><div class="v up">+7.55</div><div class="plot"><div class="uh"><i style="height:17px"></i></div><div class="dh"></div></div><div class="d">6/15</div></div>
-<div class="col"><div class="v up">+2.26</div><div class="plot"><div class="uh"><i style="height:5px"></i></div><div class="dh"></div></div><div class="d">6/16</div></div>
-<div class="col"><div class="v up">+6.82</div><div class="plot"><div class="uh"><i style="height:16px"></i></div><div class="dh"></div></div><div class="d">6/17</div></div>
-<div class="col"><div class="v up">+1.56</div><div class="plot"><div class="uh"><i style="height:4px"></i></div><div class="dh"></div></div><div class="d">6/18</div></div>
-<div class="col"><div class="v up">+4.37</div><div class="plot"><div class="uh"><i style="height:10px"></i></div><div class="dh"></div></div><div class="d">6/22</div></div>
-<div class="col"><div class="v dn">-1.77</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:4px"></i></div></div><div class="d">6/23</div></div>
-</div>
-<div class="l2">归母3.29亿/扣非+65%·先进封装(AMD)。6/23小幅回踩,仍在追高区上方。再入：回踩MA20(62-64)或平台(60-61)缩量企稳，止损59。</div></div>
-
-<div class="stk" style="border-left:3px solid #2bb3c0"><div class="l1"><span class="nm">TCL科技</span><span class="cd">000100</span><span class="th">面板/半导体显示</span><span class="px" style="color:#1fbf75">4.86</span><span class="bdg passw">再入·回调中</span></div>
-<div class="spark">
-<div class="col"><div class="v up">+0.89</div><div class="plot"><div class="uh"><i style="height:2px"></i></div><div class="dh"></div></div><div class="d">6/12</div></div>
-<div class="col"><div class="v up">+1.54</div><div class="plot"><div class="uh"><i style="height:4px"></i></div><div class="dh"></div></div><div class="d">6/15</div></div>
-<div class="col"><div class="v up">+0.65</div><div class="plot"><div class="uh"><i style="height:1px"></i></div><div class="dh"></div></div><div class="d">6/16</div></div>
-<div class="col"><div class="v up">+10.11</div><div class="plot"><div class="uh"><i style="height:23px"></i></div><div class="dh"></div></div><div class="d">6/17</div></div>
-<div class="col"><div class="v dn">-2.34</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:5px"></i></div></div><div class="d">6/18</div></div>
-<div class="col"><div class="v dn">-0.20</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:1px"></i></div></div><div class="d">6/22</div></div>
-<div class="col"><div class="v dn">-2.61</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:6px"></i></div></div><div class="d">6/23</div></div>
-</div>
-<div class="l2">归母15.56亿/扣非+21%·面板真主线。6/23回调-2.61%向MA20靠拢。再入：回踩MA20(4.55-4.65)缩量企稳，止损破4.45。</div></div>
-
-<div class="stk" style="border-left:3px solid #5c6675"><div class="l1"><span class="nm">赛力斯</span><span class="cd">601127</span><span class="th">汽车/华为问界</span><span class="px" style="color:#1fbf75">63.80</span><span class="bdg fail">再入·破位续弱</span></div>
-<div class="spark">
-<div class="col"><div class="v up">+1.42</div><div class="plot"><div class="uh"><i style="height:3px"></i></div><div class="dh"></div></div><div class="d">6/12</div></div>
-<div class="col"><div class="v dn">-0.68</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:2px"></i></div></div><div class="d">6/15</div></div>
-<div class="col"><div class="v up">+0.85</div><div class="plot"><div class="uh"><i style="height:2px"></i></div><div class="dh"></div></div><div class="d">6/16</div></div>
-<div class="col"><div class="v dn">-3.84</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:9px"></i></div></div><div class="d">6/17</div></div>
-<div class="col"><div class="v dn">-2.01</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:5px"></i></div></div><div class="d">6/18</div></div>
-<div class="col"><div class="v up">+0.76</div><div class="plot"><div class="uh"><i style="height:2px"></i></div><div class="dh"></div></div><div class="d">6/22</div></div>
-<div class="col"><div class="v dn">-2.30</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:5px"></i></div></div><div class="d">6/23</div></div>
-</div>
-<div class="l2">归母7.54亿·问界(<b style="color:#1fbf75">你唯一卖对的</b>)。6/23续跌-2.3%仍破位。<b>别接刀</b>：等站稳MA20(68-70)+放量止跌,止损61。</div></div>
-
-<div class="tier-h"><span class="bar" style="background:#9b8cff"></span><span class="nm">第四档 · 缩量企稳池</span><span class="tag" style="background:#211b3a;color:#9b8cff">全市场扫描·已过业绩闸</span></div>
-<div class="tnote">⚠️6/23铜/有色主线获利回吐大跌,第四档铜票集体回调:盛屯已买入(见持仓·破止损)、金诚信-6.44、招金-9.64。<b style="color:#ff7a45">主线退潮,候选转弱,等二次企稳</b>。第四档=机会池非持仓。</div>
-
-<div class="stk" style="border-left:3px solid #9b8cff;opacity:.72"><div class="l1"><span class="nm">盛屯矿业</span><span class="cd">600711</span><span class="th">铜钴/工业金属</span><span class="px" style="color:#1fbf75">12.43</span><span class="bdg" style="background:#0e2740;color:#4f9cf9">✅已买入·见持仓(破止损)</span></div>
-<div class="spark">
-<div class="col"><div class="v up">+9.89</div><div class="plot"><div class="uh"><i style="height:23px"></i></div><div class="dh"></div></div><div class="d">6/12</div></div>
-<div class="col"><div class="v up">+3.62</div><div class="plot"><div class="uh"><i style="height:8px"></i></div><div class="dh"></div></div><div class="d">6/15</div></div>
-<div class="col"><div class="v dn">-1.63</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:4px"></i></div></div><div class="d">6/16</div></div>
-<div class="col"><div class="v dn">-1.28</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:3px"></i></div></div><div class="d">6/17</div></div>
-<div class="col"><div class="v dn">-1.91</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:4px"></i></div></div><div class="d">6/18</div></div>
-<div class="col"><div class="v up">+4.68</div><div class="plot"><div class="uh"><i style="height:11px"></i></div><div class="dh"></div></div><div class="d">6/22</div></div>
-<div class="col"><div class="v dn">-7.45</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:17px"></i></div></div><div class="d">6/23</div></div>
-</div>
-<div class="l2">归母10.2亿/扣非+145%·铜钴。6/23随主线-7.45%破12.5止损 → <b>持仓中,明日6/24按纪律处置(见持仓卡)</b>。</div></div>
-
-<div class="stk" style="border-left:3px solid #9b8cff"><div class="l1"><span class="nm">金诚信</span><span class="cd">603979</span><span class="th">铜矿/工业金属</span><span class="px" style="color:#1fbf75">70.99</span><span class="bdg fail">主线大跌·破位</span></div>
-<div class="spark">
-<div class="col"><div class="v up">+3.89</div><div class="plot"><div class="uh"><i style="height:9px"></i></div><div class="dh"></div></div><div class="d">6/12</div></div>
-<div class="col"><div class="v up">+10.01</div><div class="plot"><div class="uh"><i style="height:23px"></i></div><div class="dh"></div></div><div class="d">6/15</div></div>
-<div class="col"><div class="v dn">-6.56</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:15px"></i></div></div><div class="d">6/16</div></div>
-<div class="col"><div class="v up">+6.28</div><div class="plot"><div class="uh"><i style="height:14px"></i></div><div class="dh"></div></div><div class="d">6/17</div></div>
-<div class="col"><div class="v dn">-4.98</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:11px"></i></div></div><div class="d">6/18</div></div>
-<div class="col"><div class="v up">+3.31</div><div class="plot"><div class="uh"><i style="height:8px"></i></div><div class="dh"></div></div><div class="d">6/22</div></div>
-<div class="col"><div class="v dn">-6.44</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:15px"></i></div></div><div class="d">6/23</div></div>
-</div>
-<div class="l2">归母6.01亿/扣非+46%·铜矿。6/23随主线-6.44%跌破71.8止损位 → <b>企稳被破,转观望</b>，等主线止跌再说。</div></div>
-
-<div class="stk" style="border-left:3px solid #5c6675"><div class="l1"><span class="nm">招金黄金</span><span class="cd">000506</span><span class="th">黄金/贵金属</span><span class="px" style="color:#1fbf75">13.59</span><span class="bdg fail">深跌·已否</span></div>
-<div class="spark">
-<div class="col"><div class="v up">+10.02</div><div class="plot"><div class="uh"><i style="height:23px"></i></div><div class="dh"></div></div><div class="d">6/12</div></div>
-<div class="col"><div class="v up">+9.98</div><div class="plot"><div class="uh"><i style="height:23px"></i></div><div class="dh"></div></div><div class="d">6/15</div></div>
-<div class="col"><div class="v up">+0.66</div><div class="plot"><div class="uh"><i style="height:2px"></i></div><div class="dh"></div></div><div class="d">6/16</div></div>
-<div class="col"><div class="v up">+1.71</div><div class="plot"><div class="uh"><i style="height:4px"></i></div><div class="dh"></div></div><div class="d">6/17</div></div>
-<div class="col"><div class="v dn">-4.79</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:11px"></i></div></div><div class="d">6/18</div></div>
-<div class="col"><div class="v up">+2.17</div><div class="plot"><div class="uh"><i style="height:5px"></i></div><div class="dh"></div></div><div class="d">6/22</div></div>
-<div class="col"><div class="v dn">-9.64</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:22px"></i></div></div><div class="d">6/23</div></div>
-</div>
-<div class="l2">前已判企稳存疑,6/23 -9.64%重挫确认走坏 → <b>排除,验证"存疑即不碰"正确</b>。</div></div>
-
-<div class="tier-h t-faint"><span class="bar"></span><span class="nm">规避池 / 已清仓</span><span class="tag gray">不参与·规避≠看空</span></div>
-<div class="tnote"><b style="color:#1fbf75">✓ 中兴通讯000063 已清仓</b>(6/23 -2.59%随大盘回吐,Q1扣非-52%业绩否决不参与)。其余规避：雅克/康强/铜陵/隆华/宏昌 预核否决；麦格米特扣非-56%否决；炬光/海亮/彩虹/永杉 规避。</div>
-
-<div class="redline">
-<h3>🚨 三条红线（针对当前账户）</h3>
-<li><b>盛屯破止损·明日执行</b>：跌破12.5止损线但今日T+1锁定，明日6/24若站不回12.5就按纪律卖、不补仓摊低——小仓6.9%正是这种试错该有的代价</li>
-<li><b>剑桥+13.8%别上头</b>：逆势新高但CPO高位，移动止损上移成本215保盈，冲高乏力减半，绝不加仓</li>
-<li><b>铜金主线退潮·别接刀</b>：紫金/金诚信深跌，回调≠买点，等止跌缩量企稳；48%现金是优势，宁可错过不可做错</li>
-</div>
-<footer>⏱ 最近更新 2026-06-23 12:48午间盘中(下午与收盘会变) · 持仓成本据账户、盈亏按6/23午间现价估算(权威以券商APP为准)<br>业绩巨潮预核级,下单前本机原件终核 · 纯静态零依赖 · 筛选≠买点,<b>不构成投资建议</b> · 先活下来,再谈赢</footer>
-</div>
-</body>
-</html>
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,"><title>历史行情 · 2026 年 6 月 23 日 · 午间</title>
+<style>*{box-sizing:border-box;margin:0;padding:0}
+:root{color-scheme:dark;--fg:#e6edf6;--muted:#a4b5cb;--rule:#2a3648;--link:#9ac7ff}
+body{background:#0c1018;color:var(--fg);font:14px/1.55 system-ui,-apple-system,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main,nav div{width:min(100% - 32px,952px);margin:auto}
+nav{background:#0c1018;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--rule)}
+nav div{display:flex;justify-content:space-between}
+a{color:var(--link);text-decoration:none}
+a:hover,a:focus-visible{color:white;text-decoration:underline}
+nav a,footer a{padding:13px 0;display:inline-block}
+header{padding:24px 0 14px}
+h1{font-size:24px;line-height:1.45}
+h2{font-size:17px}
+h3{font-size:18px}
+small,h3 small{color:var(--muted);font-weight:500;font-size:13px;margin-left:5px}
+header p,article p,footer,.lb,.series>span,.d{color:var(--muted);font-size:13px}
+header p,article p{margin-top:6px}
+.market{display:flex;gap:6px 20px;flex-wrap:wrap;font-size:13px}
+.market:not(:empty){padding:10px 0;border-block:1px solid var(--rule)}
+#list{padding:18px 0 12px}
+#list div{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:3px 8px;margin-top:8px}
+#list div a{padding:6px 0}
+article{border-top:1px solid var(--rule);padding:16px 0 20px}
+article:target h3{color:#ffd17a}
+#list,article,main #nextday,header{scroll-margin-top:54px}
+main #nextday .cols{top:48px}
+.quote{font-weight:600;color:#bdd6f7;font-size:14px;margin:3px 0}
+.series,.lb{display:flex;align-items:center;gap:5px;margin-top:12px}
+.series>span{flex:0 0 32px}
+.spark{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;flex:1;min-width:0}
+.col{text-align:center;min-width:0}
+.v{font-weight:650;font-size:12px}
+.up{color:#ff7479}.dn{color:#36ce94}.nt,.na{color:#a6b5c9}
+.uh,.dh{height:32px;display:flex;justify-content:center}
+.uh{align-items:end}
+.dh{border-top:1px dashed var(--rule)}
+.plot i{display:block;width:56%;max-height:100%;border-radius:2px}
+.uh i{background:#ff5a60}.dh i{background:#22bf7a}
+.d{font-size:11px;line-height:1.4}
+.lb{justify-content:space-between}
+.track{background:#192339;height:6px;border-radius:4px;position:relative;margin:5px}
+.track:before{content:"";display:block;width:18%;background:#584b34;height:100%;margin:auto}
+.track i{position:absolute;top:-2px;width:10px;height:10px;transform:translateX(-50%);border-radius:50%}
+footer{border-top:1px solid var(--rule);padding-bottom:40px}
+@media(max-width:560px){main,nav div{width:calc(100% - 24px)}.spark{gap:1px}.series>span{flex-basis:22px;font-size:11px}.v{font-size:clamp(9px,2.6vw,12px)}.d{font-size:10px}.quote{font-size:12px}#list div{grid-template-columns:repeat(3,minmax(0,1fr))}nav a{font-size:13px}.lb{font-size:12px}h1{font-size:21px}.series{margin-top:10px}}
+</style></head>
+<body id="top"><nav><div><a href="./">← 最新看板</a><a href="#list">个股目录</a><a href="#top">回到顶部 ↑</a></div></nav>
+<main><header><h1>2026 年 6 月 23 日 · 午间</h1><p>历史行情 · 公开版　涨跌幅单位为 %，按各图标注日期读取。仅供回顾。</p></header>
+<div class="market"><span>上证 4147.55 <b class="dn">-0.37%</b></span><span>深成 16072.11 <b class="dn">-1.83%</b></span><span>创业板 4260.49 <b class="dn">-2.27%</b></span><span>科创50 1940.65 <b class="dn">-0.42%</b></span></div>
+<section id="list"><h2>研究标的 <small>14 只 · 按代码排列</small></h2><div><a href="#s000100">TCL科技</a><a href="#s000506">招金黄金</a><a href="#s002156">通富微电</a><a href="#s002916">深南电路</a><a href="#s300054">鼎龙股份</a><a href="#s300476">胜宏科技</a><a href="#s600711">盛屯矿业</a><a href="#s600900">长江电力</a><a href="#s601127">赛力斯</a><a href="#s601899">紫金矿业</a><a href="#s603083">剑桥科技</a><a href="#s603893">瑞芯微</a><a href="#s603979">金诚信</a><a href="#s688012">中微公司</a></div></section>
+<article id="s000100" class="stk"><h3>TCL科技 <small class="cd">000100</small></h3>
+    <div class="quote">4.86</div><p>面板/半导体显示 · 归母15.56亿</p><div class="series"><span>日线</span><div class="spark"><div class="col"><div class="v up">+0.89</div><div class="plot"><div class="uh"><i style="height:2px"></i></div><div class="dh"></div></div><div class="d">6/12</div></div><div class="col"><div class="v up">+1.54</div><div class="plot"><div class="uh"><i style="height:4px"></i></div><div class="dh"></div></div><div class="d">6/15</div></div><div class="col"><div class="v up">+0.65</div><div class="plot"><div class="uh"><i style="height:1px"></i></div><div class="dh"></div></div><div class="d">6/16</div></div><div class="col"><div class="v up">+10.11</div><div class="plot"><div class="uh"><i style="height:23px"></i></div><div class="dh"></div></div><div class="d">6/17</div></div><div class="col"><div class="v dn">-2.34</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:5px"></i></div></div><div class="d">6/18</div></div><div class="col"><div class="v dn">-0.20</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:1px"></i></div></div><div class="d">6/22</div></div><div class="col"><div class="v dn">-2.61</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:6px"></i></div></div><div class="d">6/23</div></div></div></div></article><article id="s000506" class="stk"><h3>招金黄金 <small class="cd">000506</small></h3>
+    <div class="quote">13.59</div><p>黄金/贵金属</p><div class="series"><span>日线</span><div class="spark"><div class="col"><div class="v up">+10.02</div><div class="plot"><div class="uh"><i style="height:23px"></i></div><div class="dh"></div></div><div class="d">6/12</div></div><div class="col"><div class="v up">+9.98</div><div class="plot"><div class="uh"><i style="height:23px"></i></div><div class="dh"></div></div><div class="d">6/15</div></div><div class="col"><div class="v up">+0.66</div><div class="plot"><div class="uh"><i style="height:2px"></i></div><div class="dh"></div></div><div class="d">6/16</div></div><div class="col"><div class="v up">+1.71</div><div class="plot"><div class="uh"><i style="height:4px"></i></div><div class="dh"></div></div><div class="d">6/17</div></div><div class="col"><div class="v dn">-4.79</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:11px"></i></div></div><div class="d">6/18</div></div><div class="col"><div class="v up">+2.17</div><div class="plot"><div class="uh"><i style="height:5px"></i></div><div class="dh"></div></div><div class="d">6/22</div></div><div class="col"><div class="v dn">-9.64</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:22px"></i></div></div><div class="d">6/23</div></div></div></div></article><article id="s002156" class="stk"><h3>通富微电 <small class="cd">002156</small></h3>
+    <div class="quote">69.99</div><p>半导体先进封装 · 归母3.29亿</p><div class="series"><span>日线</span><div class="spark"><div class="col"><div class="v dn">-4.78</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:11px"></i></div></div><div class="d">6/12</div></div><div class="col"><div class="v up">+7.55</div><div class="plot"><div class="uh"><i style="height:17px"></i></div><div class="dh"></div></div><div class="d">6/15</div></div><div class="col"><div class="v up">+2.26</div><div class="plot"><div class="uh"><i style="height:5px"></i></div><div class="dh"></div></div><div class="d">6/16</div></div><div class="col"><div class="v up">+6.82</div><div class="plot"><div class="uh"><i style="height:16px"></i></div><div class="dh"></div></div><div class="d">6/17</div></div><div class="col"><div class="v up">+1.56</div><div class="plot"><div class="uh"><i style="height:4px"></i></div><div class="dh"></div></div><div class="d">6/18</div></div><div class="col"><div class="v up">+4.37</div><div class="plot"><div class="uh"><i style="height:10px"></i></div><div class="dh"></div></div><div class="d">6/22</div></div><div class="col"><div class="v dn">-1.77</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:4px"></i></div></div><div class="d">6/23</div></div></div></div></article><article id="s002916" class="stk"><h3>深南电路 <small class="cd">002916</small></h3>
+    <div class="quote">430.17</div><p>PCB/封装基板</p><div class="series"><span>日线</span><div class="spark"><div class="col"><div class="v up">+0.89</div><div class="plot"><div class="uh"><i style="height:2px"></i></div><div class="dh"></div></div><div class="d">6/12</div></div><div class="col"><div class="v up">+5.35</div><div class="plot"><div class="uh"><i style="height:12px"></i></div><div class="dh"></div></div><div class="d">6/15</div></div><div class="col"><div class="v up">+1.02</div><div class="plot"><div class="uh"><i style="height:2px"></i></div><div class="dh"></div></div><div class="d">6/16</div></div><div class="col"><div class="v up">+10.00</div><div class="plot"><div class="uh"><i style="height:23px"></i></div><div class="dh"></div></div><div class="d">6/17</div></div><div class="col"><div class="v up">+2.15</div><div class="plot"><div class="uh"><i style="height:5px"></i></div><div class="dh"></div></div><div class="d">6/18</div></div><div class="col"><div class="v up">+0.78</div><div class="plot"><div class="uh"><i style="height:2px"></i></div><div class="dh"></div></div><div class="d">6/22</div></div><div class="col"><div class="v dn">-5.94</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:14px"></i></div></div><div class="d">6/23</div></div></div></div></article><article id="s300054" class="stk"><h3>鼎龙股份 <small class="cd">300054</small></h3>
+    <div class="quote">91.94</div><p>半导体材料/CMP龙头 · Q1归母2.51亿</p><div class="series"><span>日线</span><div class="spark"><div class="col"><div class="v up">+4.66</div><div class="plot"><div class="uh"><i style="height:11px"></i></div><div class="dh"></div></div><div class="d">6/12</div></div><div class="col"><div class="v up">+8.34</div><div class="plot"><div class="uh"><i style="height:19px"></i></div><div class="dh"></div></div><div class="d">6/15</div></div><div class="col"><div class="v dn">-1.25</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:3px"></i></div></div><div class="d">6/16</div></div><div class="col"><div class="v up">+7.97</div><div class="plot"><div class="uh"><i style="height:18px"></i></div><div class="dh"></div></div><div class="d">6/17</div></div><div class="col"><div class="v up">+1.15</div><div class="plot"><div class="uh"><i style="height:3px"></i></div><div class="dh"></div></div><div class="d">6/18</div></div><div class="col"><div class="v dn">-0.85</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:2px"></i></div></div><div class="d">6/22</div></div><div class="col"><div class="v up">+0.59</div><div class="plot"><div class="uh"><i style="height:1px"></i></div><div class="dh"></div></div><div class="d">6/23</div></div></div></div></article><article id="s300476" class="stk"><h3>胜宏科技 <small class="cd">300476</small></h3>
+    <div class="quote">343.20</div><p>PCB/AI算力板</p><div class="series"><span>日线</span><div class="spark"><div class="col"><div class="v up">+0.53</div><div class="plot"><div class="uh"><i style="height:1px"></i></div><div class="dh"></div></div><div class="d">6/12</div></div><div class="col"><div class="v up">+5.28</div><div class="plot"><div class="uh"><i style="height:12px"></i></div><div class="dh"></div></div><div class="d">6/15</div></div><div class="col"><div class="v up">+3.19</div><div class="plot"><div class="uh"><i style="height:7px"></i></div><div class="dh"></div></div><div class="d">6/16</div></div><div class="col"><div class="v up">+1.75</div><div class="plot"><div class="uh"><i style="height:4px"></i></div><div class="dh"></div></div><div class="d">6/17</div></div><div class="col"><div class="v up">+2.02</div><div class="plot"><div class="uh"><i style="height:5px"></i></div><div class="dh"></div></div><div class="d">6/18</div></div><div class="col"><div class="v dn">-0.98</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:2px"></i></div></div><div class="d">6/22</div></div><div class="col"><div class="v dn">-6.08</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:14px"></i></div></div><div class="d">6/23</div></div></div></div></article><article id="s600711" class="stk"><h3>盛屯矿业 <small class="cd">600711</small></h3>
+    <div class="quote">12.43</div><p>铜钴/工业金属</p></article><article id="s600711-2" class="stk"><h3>盛屯矿业 <small class="cd">600711</small></h3>
+    <div class="quote">12.43</div><p>铜钴/工业金属 · 归母10.2亿</p><div class="series"><span>日线</span><div class="spark"><div class="col"><div class="v up">+9.89</div><div class="plot"><div class="uh"><i style="height:23px"></i></div><div class="dh"></div></div><div class="d">6/12</div></div><div class="col"><div class="v up">+3.62</div><div class="plot"><div class="uh"><i style="height:8px"></i></div><div class="dh"></div></div><div class="d">6/15</div></div><div class="col"><div class="v dn">-1.63</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:4px"></i></div></div><div class="d">6/16</div></div><div class="col"><div class="v dn">-1.28</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:3px"></i></div></div><div class="d">6/17</div></div><div class="col"><div class="v dn">-1.91</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:4px"></i></div></div><div class="d">6/18</div></div><div class="col"><div class="v up">+4.68</div><div class="plot"><div class="uh"><i style="height:11px"></i></div><div class="dh"></div></div><div class="d">6/22</div></div><div class="col"><div class="v dn">-7.45</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:17px"></i></div></div><div class="d">6/23</div></div></div></div></article><article id="s600900" class="stk"><h3>长江电力 <small class="cd">600900</small></h3>
+    <div class="quote">27.08</div><p>水电/高股息</p></article><article id="s601127" class="stk"><h3>赛力斯 <small class="cd">601127</small></h3>
+    <div class="quote">63.80</div><p>汽车/华为问界 · 归母7.54亿</p><div class="series"><span>日线</span><div class="spark"><div class="col"><div class="v up">+1.42</div><div class="plot"><div class="uh"><i style="height:3px"></i></div><div class="dh"></div></div><div class="d">6/12</div></div><div class="col"><div class="v dn">-0.68</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:2px"></i></div></div><div class="d">6/15</div></div><div class="col"><div class="v up">+0.85</div><div class="plot"><div class="uh"><i style="height:2px"></i></div><div class="dh"></div></div><div class="d">6/16</div></div><div class="col"><div class="v dn">-3.84</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:9px"></i></div></div><div class="d">6/17</div></div><div class="col"><div class="v dn">-2.01</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:5px"></i></div></div><div class="d">6/18</div></div><div class="col"><div class="v up">+0.76</div><div class="plot"><div class="uh"><i style="height:2px"></i></div><div class="dh"></div></div><div class="d">6/22</div></div><div class="col"><div class="v dn">-2.30</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:5px"></i></div></div><div class="d">6/23</div></div></div></div></article><article id="s601899" class="stk"><h3>紫金矿业 <small class="cd">601899</small></h3>
+    <div class="quote">28.30</div><p>有色/铜金主线 · 归母200.8亿</p><div class="series"><span>日线</span><div class="spark"><div class="col"><div class="v up">+6.44</div><div class="plot"><div class="uh"><i style="height:15px"></i></div><div class="dh"></div></div><div class="d">6/12</div></div><div class="col"><div class="v up">+7.63</div><div class="plot"><div class="uh"><i style="height:18px"></i></div><div class="dh"></div></div><div class="d">6/15</div></div><div class="col"><div class="v dn">-3.26</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:7px"></i></div></div><div class="d">6/16</div></div><div class="col"><div class="v up">+0.46</div><div class="plot"><div class="uh"><i style="height:1px"></i></div><div class="dh"></div></div><div class="d">6/17</div></div><div class="col"><div class="v dn">-2.43</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:6px"></i></div></div><div class="d">6/18</div></div><div class="col"><div class="v up">+2.53</div><div class="plot"><div class="uh"><i style="height:6px"></i></div><div class="dh"></div></div><div class="d">6/22</div></div><div class="col"><div class="v dn">-7.03</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:16px"></i></div></div><div class="d">6/23</div></div></div></div></article><article id="s603083" class="stk"><h3>剑桥科技 <small class="cd">603083</small></h3>
+    <div class="quote">244.79</div><p>光模块/CPO</p></article><article id="s603083-2" class="stk"><h3>剑桥科技 <small class="cd">603083</small></h3>
+    <div class="quote">244.79</div><p>光模块/CPO</p><div class="series"><span>日线</span><div class="spark"><div class="col"><div class="v up">+6.96</div><div class="plot"><div class="uh"><i style="height:16px"></i></div><div class="dh"></div></div><div class="d">6/12</div></div><div class="col"><div class="v up">+10.00</div><div class="plot"><div class="uh"><i style="height:23px"></i></div><div class="dh"></div></div><div class="d">6/15</div></div><div class="col"><div class="v dn">-1.60</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:4px"></i></div></div><div class="d">6/16</div></div><div class="col"><div class="v up">+2.64</div><div class="plot"><div class="uh"><i style="height:6px"></i></div><div class="dh"></div></div><div class="d">6/17</div></div><div class="col"><div class="v up">+5.53</div><div class="plot"><div class="uh"><i style="height:13px"></i></div><div class="dh"></div></div><div class="d">6/18</div></div><div class="col"><div class="v up">+10.00</div><div class="plot"><div class="uh"><i style="height:23px"></i></div><div class="dh"></div></div><div class="d">6/22</div></div><div class="col"><div class="v up">+3.73</div><div class="plot"><div class="uh"><i style="height:9px"></i></div><div class="dh"></div></div><div class="d">6/23</div></div></div></div></article><article id="s603893" class="stk"><h3>瑞芯微 <small class="cd">603893</small></h3>
+    <div class="quote">181.61</div><p>SoC/AIoT芯片</p><div class="series"><span>日线</span><div class="spark"><div class="col"><div class="v up">+0.27</div><div class="plot"><div class="uh"><i style="height:1px"></i></div><div class="dh"></div></div><div class="d">6/12</div></div><div class="col"><div class="v up">+6.39</div><div class="plot"><div class="uh"><i style="height:15px"></i></div><div class="dh"></div></div><div class="d">6/15</div></div><div class="col"><div class="v up">+0.76</div><div class="plot"><div class="uh"><i style="height:2px"></i></div><div class="dh"></div></div><div class="d">6/16</div></div><div class="col"><div class="v up">+2.27</div><div class="plot"><div class="uh"><i style="height:5px"></i></div><div class="dh"></div></div><div class="d">6/17</div></div><div class="col"><div class="v up">+2.68</div><div class="plot"><div class="uh"><i style="height:6px"></i></div><div class="dh"></div></div><div class="d">6/18</div></div><div class="col"><div class="v dn">-0.42</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:1px"></i></div></div><div class="d">6/22</div></div><div class="col"><div class="v up">+0.94</div><div class="plot"><div class="uh"><i style="height:2px"></i></div><div class="dh"></div></div><div class="d">6/23</div></div></div></div></article><article id="s603979" class="stk"><h3>金诚信 <small class="cd">603979</small></h3>
+    <div class="quote">70.99</div><p>铜矿/工业金属 · 归母6.01亿</p><div class="series"><span>日线</span><div class="spark"><div class="col"><div class="v up">+3.89</div><div class="plot"><div class="uh"><i style="height:9px"></i></div><div class="dh"></div></div><div class="d">6/12</div></div><div class="col"><div class="v up">+10.01</div><div class="plot"><div class="uh"><i style="height:23px"></i></div><div class="dh"></div></div><div class="d">6/15</div></div><div class="col"><div class="v dn">-6.56</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:15px"></i></div></div><div class="d">6/16</div></div><div class="col"><div class="v up">+6.28</div><div class="plot"><div class="uh"><i style="height:14px"></i></div><div class="dh"></div></div><div class="d">6/17</div></div><div class="col"><div class="v dn">-4.98</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:11px"></i></div></div><div class="d">6/18</div></div><div class="col"><div class="v up">+3.31</div><div class="plot"><div class="uh"><i style="height:8px"></i></div><div class="dh"></div></div><div class="d">6/22</div></div><div class="col"><div class="v dn">-6.44</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:15px"></i></div></div><div class="d">6/23</div></div></div></div></article><article id="s688012" class="stk"><h3>中微公司 <small class="cd">688012</small></h3>
+    <div class="quote">377.00</div><p>半导体刻蚀设备</p><div class="series"><span>日线</span><div class="spark"><div class="col"><div class="v up">+0.26</div><div class="plot"><div class="uh"><i style="height:1px"></i></div><div class="dh"></div></div><div class="d">6/12</div></div><div class="col"><div class="v up">+5.28</div><div class="plot"><div class="uh"><i style="height:12px"></i></div><div class="dh"></div></div><div class="d">6/15</div></div><div class="col"><div class="v dn">-0.31</div><div class="plot"><div class="uh"></div><div class="dh"><i style="height:1px"></i></div></div><div class="d">6/16</div></div><div class="col"><div class="v up">+10.03</div><div class="plot"><div class="uh"><i style="height:23px"></i></div><div class="dh"></div></div><div class="d">6/17</div></div><div class="col"><div class="v up">+2.56</div><div class="plot"><div class="uh"><i style="height:6px"></i></div><div class="dh"></div></div><div class="d">6/18</div></div><div class="col"><div class="v up">+3.54</div><div class="plot"><div class="uh"><i style="height:8px"></i></div><div class="dh"></div></div><div class="d">6/22</div></div><div class="col"><div class="v up">+1.14</div><div class="plot"><div class="uh"><i style="height:3px"></i></div><div class="dh"></div></div><div class="d">6/23</div></div></div></div></article><footer><a href="#list">返回个股目录 ↑</a><p>同一标的可有不同研究时点。接近度为当期排序分，不是上涨概率。历史草案不代表当前信号。</p></footer></main></body></html>
